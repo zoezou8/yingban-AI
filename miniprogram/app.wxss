@@ -1,0 +1,184 @@
+/* app.wxss - 全局样式 - MasterGo设计风格：纯黑背景+荧光绿强调 */
+page {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+/* 标题字体 */
+.font-title {
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+/* 主色调 - 纯黑背景 */
+.bg-primary {
+  background-color: #000000;
+}
+
+.bg-secondary {
+  background-color: #1A1A1A;
+}
+
+/* 强调色 - 荧光绿 */
+.bg-accent {
+  background-color: #00FF88;
+}
+
+.bg-accent-light {
+  background-color: rgba(0, 255, 136, 0.1);
+}
+
+/* 文字颜色 */
+.text-primary {
+  color: #FFFFFF;
+}
+
+.text-secondary {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.text-accent {
+  color: #00FF88;
+}
+
+/* 间距 */
+.m-20 {
+  margin: 20rpx;
+}
+
+.m-30 {
+  margin: 30rpx;
+}
+
+.p-20 {
+  padding: 20rpx;
+}
+
+.p-30 {
+  padding: 30rpx;
+}
+
+.p-40 {
+  padding: 40rpx;
+}
+
+/* Flex布局 */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 卡片样式 - 圆角现代风格 */
+.card {
+  background-color: #1A1A1A;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+/* 按钮样式 - 荧光绿主按钮 */
+.btn {
+  padding: 24rpx 60rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00FF88 0%, #00DD77 100%);
+  color: #000000;
+  box-shadow: 0 8rpx 32rpx rgba(0, 255, 136, 0.3);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 图片样式 */
+.image {
+  width: 100%;
+  border-radius: 20rpx;
+}
+
+/* 输入框样式 */
+.input {
+  background-color: #1A1A1A;
+  border: none;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  color: #FFFFFF;
+  font-size: 28rpx;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* 标签样式 - 白色圆角胶囊 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 28rpx;
+  background-color: #FFFFFF;
+  color: #000000;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.tag-outline {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+/* 加载动画 */
+.loading {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.1);
+  border-top-color: #00FF88;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 安全区域 - 适配底部TabBar */
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 140rpx);
+}

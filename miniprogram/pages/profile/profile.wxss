@@ -1,0 +1,225 @@
+/* profile.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #1A1A1A;
+  padding: 30rpx;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  background: linear-gradient(135deg, #252525 0%, #1A1A1A 100%);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.3);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid #D4AF37;
+  margin-right: 24rpx;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  color: #FFFFFF;
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.user-bio {
+  color: #B3B3B3;
+  font-size: 24rpx;
+  display: block;
+}
+
+.edit-btn {
+  padding: 12rpx 24rpx;
+  border-radius: 40rpx;
+  border: 2rpx solid #D4AF37;
+  background: transparent;
+  color: #D4AF37;
+  font-size: 24rpx;
+}
+
+.edit-btn::after {
+  border: none;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #333;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  color: #D4AF37;
+  font-size: 40rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  color: #B3B3B3;
+  font-size: 22rpx;
+  display: block;
+}
+
+/* 功能菜单 */
+.menu-section {
+  background-color: #252525;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #333;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  width: 48rpx;
+  text-align: center;
+}
+
+.menu-text {
+  color: #FFFFFF;
+  font-size: 28rpx;
+  flex: 1;
+}
+
+.menu-arrow {
+  color: #666;
+  font-size: 40rpx;
+  font-weight: 300;
+}
+
+/* 我的作品 */
+.works-section {
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.section-more {
+  color: #D4AF37;
+  font-size: 24rpx;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+}
+
+.work-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background-color: #252525;
+}
+
+.work-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.work-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12rpx;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.work-likes {
+  color: #FFFFFF;
+  font-size: 20rpx;
+}
+
+.empty-works {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  background-color: #252525;
+  border-radius: 20rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  display: block;
+  margin-bottom: 20rpx;
+  opacity: 0.3;
+}
+
+.empty-text {
+  color: #B3B3B3;
+  font-size: 26rpx;
+  display: block;
+  margin-bottom: 40rpx;
+}
+
+.create-btn {
+  width: 200rpx;
+  height: 70rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #E8A849 100%);
+  border-radius: 40rpx;
+  border: none;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.create-btn::after {
+  border: none;
+}
+
+/* 设置菜单 */
+.settings-section {
+  background-color: #252525;
+  border-radius: 20rpx;
+  overflow: hidden;
+}

@@ -1,0 +1,105 @@
+<!--profile.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info">
+      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <view class="user-details">
+        <text class="user-name">{{userInfo.nickName || '点击登录'}}</text>
+        <text class="user-bio">{{userInfo.bio || '让创意在这里绽放'}}</text>
+      </view>
+      <button class="edit-btn" bindtap="onEditProfile">编辑资料</button>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{userStats.works || 0}}</text>
+        <text class="stat-label">作品</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{userStats.likes || 0}}</text>
+        <text class="stat-label">获赞</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{userStats.followers || 0}}</text>
+        <text class="stat-label">粉丝</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{userStats.following || 0}}</text>
+        <text class="stat-label">关注</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="onMyWorks">
+      <view class="menu-icon">🎨</view>
+      <text class="menu-text">我的作品</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onMyLikes">
+      <view class="menu-icon">❤️</view>
+      <text class="menu-text">我的喜欢</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onMyCollects">
+      <view class="menu-icon">⭐</view>
+      <text class="menu-text">我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onMyHistory">
+      <view class="menu-icon">📜</view>
+      <text class="menu-text">浏览历史</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 我的作品 -->
+  <view class="works-section">
+    <view class="section-header">
+      <text class="section-title">我的作品</text>
+      <text class="section-more" bindtap="onMyWorks">查看全部 ›</text>
+    </view>
+
+    <view class="works-grid" wx:if="{{myWorks.length > 0}}">
+      <view
+        class="work-item"
+        wx:for="{{myWorks}}"
+        wx:key="_id"
+        bindtap="onWorkDetail"
+        data-id="{{item._id}}"
+      >
+        <image class="work-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <view class="work-overlay">
+          <text class="work-likes">❤️ {{item.likes || 0}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-works" wx:else>
+      <text class="empty-icon">🎨</text>
+      <text class="empty-text">还没有作品</text>
+      <button class="create-btn" bindtap="onCreateWork">去创作</button>
+    </view>
+  </view>
+
+  <!-- 设置菜单 -->
+  <view class="settings-section">
+    <view class="menu-item" bindtap="onSettings">
+      <view class="menu-icon">⚙️</view>
+      <text class="menu-text">设置</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onAbout">
+      <view class="menu-icon">ℹ️</view>
+      <text class="menu-text">关于</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onFeedback">
+      <view class="menu-icon">💬</view>
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+/* font.css - 字体文件 */
+/*
+如果需要使用自定义字体，可以在这里引入 Google Fonts 或本地字体
+
+Google Fonts 示例：
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+本地字体示例：
+@font-face {
+  font-family: 'CustomFont';
+  src: url('./custom-font.woff2') format('woff2');
+}
+
+当前使用系统默认字体，无需额外配置
+*/

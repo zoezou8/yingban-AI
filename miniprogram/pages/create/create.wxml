@@ -1,0 +1,94 @@
+<!--create.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="title font-title">AI创作</text>
+    <text class="subtitle">让想象成为现实</text>
+  </view>
+
+  <!-- 提示词输入区 -->
+  <view class="prompt-section">
+    <view class="section-title">
+      <text class="title-text">描述你的创意</text>
+      <text class="tips-text">输入详细的描述，AI将为你生成作品</text>
+    </view>
+
+    <view class="prompt-box">
+      <textarea
+        class="prompt-input"
+        placeholder="例如：一幅超现实主义画作，描绘未来城市的天际线，金色光芒笼罩..."
+        placeholder-class="placeholder"
+        value="{{prompt}}"
+        bindinput="onPromptInput"
+        maxlength="500"
+        auto-height
+        show-confirm-bar="{{false}}"
+      ></textarea>
+      <text class="char-count">{{prompt.length}}/500</text>
+    </view>
+
+    <!-- 快捷提示词 -->
+    <view class="quick-prompts">
+      <view class="quick-item" wx:for="{{quickPrompts}}" wx:key="index" bindtap="onQuickPrompt" data-prompt="{{item}}">
+        <text class="quick-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="generate-section">
+    <button
+      class="generate-btn {{generating ? 'disabled' : ''}}"
+      bindtap="onGenerate"
+      disabled="{{generating}}"
+    >
+      <text class="btn-text" wx:if="{{!generating}}">✨ 开始创作</text>
+      <text class="btn-text" wx:else>
+        <view class="loading"></view>
+        <text>创作中...</text>
+      </text>
+    </button>
+  </view>
+
+  <!-- 生成结果 -->
+  <view class="result-section" wx:if="{{generatedImage}}">
+    <view class="section-title">
+      <text class="title-text">生成结果</text>
+    </view>
+    <view class="result-card">
+      <image class="result-image" src="{{generatedImage}}" mode="aspectFill"></image>
+      <view class="result-actions">
+        <button class="action-btn" bindtap="onUseImage">
+          <text>使用此图</text>
+        </button>
+        <button class="action-btn secondary" bindtap="onRegenerate">
+          <text>重新生成</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 创作历史 -->
+  <view class="history-section" wx:if="{{history.length > 0}}">
+    <view class="section-title">
+      <text class="title-text">创作历史</text>
+      <text class="clear-text" bindtap="onClearHistory">清除历史</text>
+    </view>
+    <scroll-view class="history-scroll" scroll-x="true">
+      <view class="history-list">
+        <view
+          class="history-item"
+          wx:for="{{history}}"
+          wx:key="id"
+          bindtap="onSelectHistory"
+          data-item="{{item}}"
+        >
+          <image class="history-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+          <view class="history-overlay">
+            <text class="history-prompt">{{item.prompt}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

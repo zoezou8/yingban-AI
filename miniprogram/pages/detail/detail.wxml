@@ -1,0 +1,118 @@
+<!--detail.wxml-->
+<view class="container">
+  <!-- 作品大图 -->
+  <view class="image-container">
+    <image class="work-image" src="{{work.imageUrl}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 作品信息 -->
+  <view class="info-section">
+    <!-- 标题和作者 -->
+    <view class="header-info">
+      <view class="title-row">
+        <text class="work-title font-title">{{work.title}}</text>
+        <view class="category-tag">{{work.categoryName}}</view>
+      </view>
+
+      <view class="author-row" bindtap="onAuthorDetail">
+        <image class="author-avatar" src="{{work.authorAvatar}}" mode="aspectFill"></image>
+        <view class="author-info">
+          <text class="author-name">{{work.authorName}}</text>
+          <text class="publish-time">{{work.publishTime}}</text>
+        </view>
+        <button class="follow-btn {{isFollowing ? 'following' : ''}}" bindtap="onFollow" catchtap="true">
+          {{isFollowing ? '已关注' : '关注'}}
+        </button>
+      </view>
+    </view>
+
+    <!-- 描述 -->
+    <view class="description-section" wx:if="{{work.description}}">
+      <text class="description">{{work.description}}</text>
+    </view>
+
+    <!-- 标签 -->
+    <view class="tags-section" wx:if="{{work.tags && work.tags.length > 0}}">
+      <view
+        class="tag-item"
+        wx:for="{{work.tags}}"
+        wx:key="*this"
+        bindtap="onTagSearch"
+        data-tag="{{item}}"
+      >
+        #{{item}}
+      </view>
+    </view>
+
+    <!-- 互动数据 -->
+    <view class="stats-section">
+      <view class="stat-item">
+        <text class="stat-icon">❤️</text>
+        <text class="stat-value">{{work.likes || 0}}</text>
+        <text class="stat-label">喜欢</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">💬</text>
+        <text class="stat-value">{{work.comments || 0}}</text>
+        <text class="stat-label">评论</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">📤</text>
+        <text class="stat-value">{{work.shares || 0}}</text>
+        <text class="stat-label">分享</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="comments-section">
+    <view class="section-title">
+      <text class="title-text">评论 ({{comments.length}})</text>
+    </view>
+
+    <!-- 评论列表 -->
+    <view class="comment-list">
+      <view class="comment-item" wx:for="{{comments}}" wx:key="_id">
+        <image class="comment-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="comment-content">
+          <view class="comment-header">
+            <text class="comment-user">{{item.username}}</text>
+            <text class="comment-time">{{item.time}}</text>
+          </view>
+          <text class="comment-text">{{item.content}}</text>
+        </view>
+      </view>
+
+      <view class="empty-comments" wx:if="{{comments.length === 0}}">
+        <text>还没有评论，快来抢沙发吧~</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="comment-input-box">
+      <input
+        class="comment-input"
+        placeholder="写下你的评论..."
+        value="{{commentText}}"
+        bindinput="onCommentInput"
+        bindconfirm="onSubmitComment"
+        confirm-type="send"
+      ></input>
+    </view>
+
+    <view class="action-buttons">
+      <view class="action-btn" bindtap="onLike">
+        <text class="btn-icon {{isLiked ? 'liked' : ''}}">{{isLiked ? '❤️' : '🤍'}}</text>
+        <text class="btn-count">{{work.likes || 0}}</text>
+      </view>
+      <view class="action-btn" bindtap="onCollect">
+        <text class="btn-icon {{isCollected ? 'collected' : ''}}">{{isCollected ? '⭐' : '☆'}}</text>
+      </view>
+      <button class="action-btn share-btn" open-type="share">
+        <text class="btn-icon">📤</text>
+      </button>
+    </view>
+  </view>
+</view>

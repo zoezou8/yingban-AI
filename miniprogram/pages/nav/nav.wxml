@@ -1,0 +1,60 @@
+<!--nav.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title font-title">页面导航</text>
+    <text class="subtitle">临时导航 - 准备好图标后将显示底部TabBar</text>
+  </view>
+
+  <view class="nav-list">
+    <view class="nav-item" bindtap="onNavigate" data-path="pages/index/index">
+      <view class="nav-icon">🏠</view>
+      <view class="nav-info">
+        <text class="nav-title">首页</text>
+        <text class="nav-desc">作品推荐流</text>
+      </view>
+      <text class="nav-arrow">›</text>
+    </view>
+
+    <view class="nav-item" bindtap="onNavigate" data-path="pages/create/create">
+      <view class="nav-icon">✨</view>
+      <view class="nav-info">
+        <text class="nav-title">创作</text>
+        <text class="nav-desc">AI图片生成</text>
+      </view>
+      <text class="nav-arrow">›</text>
+    </view>
+
+    <view class="nav-item" bindtap="onNavigate" data-path="pages/publish/publish">
+      <view class="nav-icon">📤</view>
+      <view class="nav-info">
+        <text class="nav-title">发布</text>
+        <text class="nav-desc">上传作品</text>
+      </view>
+      <text class="nav-arrow">›</text>
+    </view>
+
+    <view class="nav-item" bindtap="onNavigate" data-path="pages/discover/discover">
+      <view class="nav-icon">🔍</view>
+      <view class="nav-info">
+        <text class="nav-title">发现</text>
+        <text class="nav-desc">热门推荐</text>
+      </view>
+      <text class="nav-arrow">›</text>
+    </view>
+
+    <view class="nav-item" bindtap="onNavigate" data-path="pages/profile/profile">
+      <view class="nav-icon">👤</view>
+      <view class="nav-info">
+        <text class="nav-title">我的</text>
+        <text class="nav-desc">个人中心</text>
+      </view>
+      <text class="nav-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="tips-card">
+    <text class="tips-title">📝 提示</text>
+    <text class="tips-text">准备好TabBar图标后，将 app.json 中的 tabBar 配置取消注释，即可显示底部导航栏。</text>
+    <text class="tips-text">图标放置位置：miniprogram/assets/icons/</text>
+  </view>
+</view>

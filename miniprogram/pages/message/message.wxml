@@ -1,0 +1,75 @@
+<!--message.wxml - 消息页面-->
+<view class="container">
+  <!-- 状态栏 -->
+  <view class="status-bar">
+    <text class="time">9:41</text>
+    <view class="status-icons">
+      <text class="icon">📶</text>
+      <text class="icon">📡</text>
+      <text class="icon">🔋</text>
+    </view>
+  </view>
+
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="page-title">消息</text>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <view class="message-item" wx:for="{{messages}}" wx:key="id" bindtap="onMessageTap" data-id="{{item.id}}">
+      <!-- 头像区域 -->
+      <view class="avatar-wrapper">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="badge-like" wx:if="{{item.type === 'like'}}">
+          <text class="heart-icon">❤️</text>
+        </view>
+        <view class="badge-follow" wx:if="{{item.type === 'follow'}}">
+          <text class="plus-icon">+</text>
+        </view>
+      </view>
+
+      <!-- 消息内容 -->
+      <view class="message-content">
+        <view class="message-header">
+          <text class="username">{{item.username}}</text>
+          <text class="time">{{item.time}}</text>
+        </view>
+        <view class="message-body">
+          <text class="action-text" wx:if="{{item.type === 'like'}}">喜欢了你的作品</text>
+          <text class="action-text" wx:if="{{item.type === 'follow'}}">关注了你</text>
+          <text class="work-title" wx:if="{{item.workTitle}}">{{item.workTitle}}</text>
+        </view>
+      </view>
+
+      <!-- 右侧作品缩略图 -->
+      <image class="work-thumb" wx:if="{{item.workThumb}}" src="{{item.workThumb}}" mode="aspectFill"></image>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-bottom"></view>
+</view>
+
+<!-- 底部 TabBar -->
+<view class="tab-bar">
+  <view class="tab-item" bindtap="switchTab" data-page="index">
+    <text class="tab-icon">🏠</text>
+    <text class="tab-text">探索</text>
+  </view>
+  <view class="tab-item active">
+    <text class="tab-icon">🔔</text>
+    <text class="tab-text">消息</text>
+  </view>
+  <view class="tab-item tab-center" bindtap="onPublish">
+    <view class="tab-plus">+</view>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-page="create">
+    <text class="tab-icon">❤️</text>
+    <text class="tab-text">喜欢</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-page="profile">
+    <text class="tab-icon">👤</text>
+    <text class="tab-text">我的</text>
+  </view>
+</view>

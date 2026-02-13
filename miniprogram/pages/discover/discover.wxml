@@ -1,0 +1,102 @@
+<!--discover.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索作品、标签、用户..."
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+      ></input>
+    </view>
+  </view>
+
+  <!-- 分类浏览 -->
+  <view class="categories-section" wx:if="{{!searchKeyword}}">
+    <view class="section-title">
+      <text class="title-text">热门分类</text>
+    </view>
+    <view class="category-grid">
+      <view
+        class="category-card"
+        wx:for="{{categories}}"
+        wx:key="id"
+        bindtap="onCategorySelect"
+        data-id="{{item.id}}"
+      >
+        <image class="category-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="category-overlay">
+          <text class="category-name">{{item.name}}</text>
+          <text class="category-count">{{item.count}}件作品</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门作品 -->
+  <view class="popular-section" wx:if="{{!searchKeyword}}">
+    <view class="section-title">
+      <text class="title-text">热门作品</text>
+      <text class="more-text" bindtap="onMorePopular">查看更多 ›</text>
+    </view>
+    <scroll-view class="popular-scroll" scroll-x="true">
+      <view class="popular-list">
+        <view
+          class="popular-item"
+          wx:for="{{popularWorks}}"
+          wx:key="_id"
+          bindtap="onWorkDetail"
+          data-id="{{item._id}}"
+        >
+          <image class="popular-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+          <view class="popular-info">
+            <text class="popular-title">{{item.title}}</text>
+            <view class="popular-meta">
+              <text class="meta-item">❤️ {{item.likes || 0}}</text>
+              <text class="meta-item">💬 {{item.comments || 0}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results" wx:if="{{searchKeyword}}">
+    <view class="section-title">
+      <text class="title-text">搜索结果</text>
+      <text class="result-count">共{{resultCount}}个结果</text>
+    </view>
+
+    <view class="results-list">
+      <view
+        class="result-item"
+        wx:for="{{searchResults}}"
+        wx:key="_id"
+        bindtap="onWorkDetail"
+        data-id="{{item._id}}"
+      >
+        <image class="result-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <view class="result-content">
+          <text class="result-title">{{item.title}}</text>
+          <text class="result-desc">{{item.description || item.tags.join(', ')}}</text>
+          <view class="result-meta">
+            <image class="result-avatar" src="{{item.authorAvatar}}" mode="aspectFill"></image>
+            <text class="result-author">{{item.authorName}}</text>
+            <text class="result-likes">❤️ {{item.likes || 0}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-results" wx:if="{{searchResults.length === 0 && !loading}}">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">没有找到相关内容</text>
+      <text class="empty-tips">换个关键词试试吧</text>
+    </view>
+  </view>
+</view>
